@@ -1,0 +1,14 @@
+<script src="https://unpkg.com/feather-icons"></script>
+<?php
+$id = $_GET['id'];
+$buku = $_GET['buku'];
+include '../koneksi.php';
+$data = mysqli_query($koneksi, "DELETE FROM transaksi WHERE id_transaksi='$id'");
+if ($data) {
+    mysqli_query($koneksi, "UPDATE buku SET status='tersedia' WHERE id_buku='$buku'");
+    echo "<script>alert('Buku Sudah dihapus'); window.location.assign('?halaman=data_peminjaman');</script>";
+}
+?>
+<script>
+      feather.replace();
+    </script>
